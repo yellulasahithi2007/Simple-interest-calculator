@@ -1,6 +1,9 @@
 
 Command:
-curl.exe -L https://api.github.com/repos/yellulasahithi2007/mcino-Introduction-to-Git-and-GitHub
+curl.exe -s https://api.github.com/repos/yellulasahithi2007/mcino-Introduction-to-Git-and-GitHub | ConvertFrom-Json | Select-Object full_name, fork, @{Name="parent";Expression={$_.parent.full_name}} | Format-List
 
 Terminal Output:
-PASTE YOUR ACTUAL TERMINAL OUTPUT HERE
+full_name : yellulasahithi2007/mcino-Introduction-to-Git-and-GitHub
+fork      : True
+parent    : ibm-developer-skills-network/mcino-Introduction-to-Git-and-GitHub
+
